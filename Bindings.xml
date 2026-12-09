@@ -1,0 +1,17 @@
+<Bindings>
+    <Binding name="LILYPAD_TOGGLE" header="LILYPAD" category="ADDONS">
+        LilyPad.Toggle()
+    </Binding>
+    <Binding name="LILYPAD_NEW" category="ADDONS">
+        LilyPad.New()
+    </Binding>
+    <Binding name="LILYPAD_UNIT" category="ADDONS">
+        LilyPad.NoteUnit()
+    </Binding>
+    <Binding name="LILYPAD_ITEM" category="ADDONS">
+        LilyPad.NoteItem()
+    </Binding>
+    <Binding name="LILYPAD_HERE" category="ADDONS">
+        LilyPad.NoteHere()
+    </Binding>
+</Bindings>
