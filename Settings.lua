@@ -190,6 +190,11 @@ local function Build()
 
     Section("Icons")
     Check("Show lily pad badges on nameplates, target frame and bags", "badges")
+    Slider("Badge size", "badgeSize", 14, 32, 1, "%d")
+    Slider("Nameplate X offset", "plateOffsetX", -60, 80, 1, "%d")
+    Slider("Nameplate Y offset", "plateOffsetY", -40, 40, 1, "%d")
+    Slider("Target X offset", "targetOffsetX", -60, 60, 1, "%d")
+    Slider("Target Y offset", "targetOffsetY", -60, 60, 1, "%d")
     Check("Show the minimap button", "minimapButton")
 
     Section("Key bindings")

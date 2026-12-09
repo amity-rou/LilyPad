@@ -81,18 +81,30 @@ local function GetBadge(parent, size, level)
     if b then return b end
     b = CreateFrame("Frame", nil, parent)
     b:SetSize(size, size)
-    b:SetFrameLevel((level or parent:GetFrameLevel()) + 5)
+    b:SetFrameStrata("HIGH")
+    b:SetFrameLevel((level or parent:GetFrameLevel()) + 20)
+
+    -- Matching lilypad silhouette tinted dark as a clean outline/backing (no separate moving shadow)
+    b.outline = b:CreateTexture(nil, "ARTWORK")
+    b.outline:SetTexture(LP.Tex("lilypad"))
+    b.outline:SetVertexColor(0.02, 0.05, 0.03, 0.95)
+    b.outline:SetPoint("TOPLEFT", -1.5, 1.5)
+    b.outline:SetPoint("BOTTOMRIGHT", 1.5, -1.5)
+
     b.tex = b:CreateTexture(nil, "OVERLAY")
     b.tex:SetAllPoints()
     b.tex:SetTexture(LP.Tex("lilypad"))
+    b.tex:SetVertexColor(0.62, 0.96, 0.46, 1)
     b:EnableMouse(false)
     b:Hide()
     badges[parent] = b
     return b
 end
 
-local function SetBadge(parent, size, show, anchor, point, rel, x, y)
-    local b = GetBadge(parent, size)
+local function SetBadge(parent, size, show, anchor, point, rel, x, y, level)
+    local b = GetBadge(parent, size, level)
+    b:SetSize(size, size)
+    if level then b:SetFrameLevel(level + 20) end
     if show and Opt("badges") then
         b:ClearAllPoints()
         b:SetPoint(point, anchor or parent, rel, x, y)
@@ -107,13 +119,38 @@ local function UpdatePlate(unit)
     local plate = C_NamePlate.GetNamePlateForUnit(unit)
     if not plate then return end
     local key = LP.UnitKey(unit)
-    pcall(SetBadge, plate, 22, key ~= nil and LP.NoteCount("unit", key) > 0, plate, "BOTTOM", "TOP", 0, 0)
+    local lvl = plate:GetFrameLevel() or 1
+    local size = tonumber(Opt("badgeSize")) or 27
+    local ox = tonumber(Opt("plateOffsetX"))
+    if ox == nil then ox = 23 end
+    local oy = tonumber(Opt("plateOffsetY"))
+    if oy == nil then oy = -7 end
+    pcall(SetBadge, plate, size, key ~= nil and LP.NoteCount("unit", key) > 0, plate, "LEFT", "RIGHT", ox, oy, lvl)
 end
 
 local function UpdateTargetBadge()
     if not TargetFrame then return end
     local key = LP.UnitKey("target")
-    pcall(SetBadge, TargetFrame, 24, key ~= nil and LP.NoteCount("unit", key) > 0, TargetFrame, "TOPRIGHT", "TOPRIGHT", -2, 6)
+    local anchor = TargetFrame.portrait or TargetFramePortrait or TargetFrame
+    local isPortrait = anchor ~= TargetFrame
+    local lvl = TargetFrame:GetFrameLevel() or 1
+    local size = tonumber(Opt("badgeSize")) or 27
+    local ox = tonumber(Opt("targetOffsetX"))
+    if ox == nil then ox = isPortrait and 5 or -6 end
+    local oy = tonumber(Opt("targetOffsetY"))
+    if oy == nil then oy = isPortrait and 6 or -3 end
+    pcall(
+        SetBadge,
+        TargetFrame,
+        size,
+        key ~= nil and LP.NoteCount("unit", key) > 0,
+        anchor,
+        "TOPRIGHT",
+        "TOPRIGHT",
+        ox,
+        oy,
+        lvl
+    )
 end
 
 local function UpdateBagFrame(frame)

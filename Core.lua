@@ -179,6 +179,7 @@ for _, m in ipairs(LP.MOD_CHOICES) do MOD_VALID[m] = true end
 local DEFAULTS = {
     loginMessage = true, minimapButton = true, minimapAngle = 215,
     tooltips = true, tooltipLines = 5, mapPins = true, pinSize = 34, notify = true, sound = true, badges = true,
+    badgeSize = 27, plateOffsetX = 23, plateOffsetY = -7, targetOffsetX = 5, targetOffsetY = 6,
     mapMod = "CTRL", minimapMod = "CTRL", itemMod = "ALT",
     toasts = false, toastPins = true, toastNPCs = true, toastItems = true, toastRadius = 40, toastSeconds = 6,
 }
@@ -187,7 +188,10 @@ LP.DEFAULTS = DEFAULTS
 local SETTING_RULES = {
     loginMessage = "bool", minimapButton = "bool", tooltips = "bool", mapPins = "bool", notify = "bool", sound = "bool",
     badges = "bool", toasts = "bool", toastPins = "bool", toastNPCs = "bool", toastItems = "bool",
-    minimapAngle = { 0, 360 }, tooltipLines = { 1, 10 }, pinSize = { 20, 64 }, toastRadius = { 10, 100 }, toastSeconds = { 3, 15 },
+    minimapAngle = { 0, 360 }, tooltipLines = { 1, 10 }, pinSize = { 20, 64 },
+    badgeSize = { 14, 32 }, plateOffsetX = { -60, 80 }, plateOffsetY = { -40, 40 },
+    targetOffsetX = { -60, 60 }, targetOffsetY = { -60, 60 },
+    toastRadius = { 10, 100 }, toastSeconds = { 3, 15 },
     mapMod = "mod", minimapMod = "mod", itemMod = "mod",
 }
 LP.SETTING_RULES = SETTING_RULES
@@ -1019,4 +1023,3 @@ function LP.MigrateFromGuildNotes()
     LilyPadDB.migrated = true
     Print(string.format("Brought over %d notes from GuildNotes. You can disable GuildNotes now.", moved))
 end
-
